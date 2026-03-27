@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans} from "next/font/google";
 import localFont from "next/font/local";
-import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/context/AuthContext";
 import { AppProvider } from "@/context/AppContext";
 import { OurguideToolsRegistrar } from "@/components/OurguideToolsRegistrar";
-import Script from "next/script";
+import { ArgideProviderWithTools } from "@/components/ArgideProviderWithTools";
+import { ArgideCopilot } from '@argide/ui';
+import '@argide/ui/styles.css';
+
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -16,12 +19,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const sourceSerif4 = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-source-serif-4",
-  display: "swap",
-});
 
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
@@ -31,8 +28,8 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "eBay",
-    template: "%s | eBay",
+    default: "ShopClone",
+    template: "%s | ShopClone",
   },
   description: "Your one-stop online shop",
 };
@@ -43,25 +40,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${sourceSerif4.variable} ${geistMono.variable}`}
-    >
-      <body className="antialiased">
+    <html lang="en">
+      <body
+        className={`${plusJakartaSans.variable} ${geistMono.variable} antialiased`}
+      >
         <AuthProvider>
           <AppProvider>
-            <Navbar />
-            {children}
-            <Footer />
-            <OurguideToolsRegistrar />
+            <ArgideProviderWithTools
+              productId="prod_35db7bb0-caad-423e-ba29-ebf34e7c206a"
+              apiUrl="https://dashboard.argide.ai"
+            >
+              <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
+              <OurguideToolsRegistrar />
+              <ArgideCopilot position="right" width={400} />
+            </ArgideProviderWithTools>
           </AppProvider>
         </AuthProvider>
-        <Script
-          src="https://dashboard.argide.ai/argide-b2b-widget.iife.js"
-          data-api-url="https://dashboard.argide.ai"
-          data-product-id="prod_e755e441-382e-4156-93ac-56948bd00fbe"
-          data-agent-name="Assistant"
-        ></Script>
       </body>
     </html>
   );
