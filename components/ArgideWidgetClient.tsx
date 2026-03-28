@@ -7,7 +7,7 @@ export function ArgideWidgetClient() {
   return (
     <ArgideWidget
       productId="prod_ba70c68d-5282-4da1-ba99-c46daddf4fa3"
-      apiUrl="http://localhost:3000"
+      apiUrl="https://dashboard.argide.ai"
       agentName="Assistant"
     />
   );
