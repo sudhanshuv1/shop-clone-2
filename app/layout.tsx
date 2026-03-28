@@ -47,7 +47,7 @@ export default function RootLayout({
         <AuthProvider>
           <AppProvider>
             <ArgideProviderWithTools
-              productId="prod_35db7bb0-caad-423e-ba29-ebf34e7c206a"
+              productId="prod_ba70c68d-5282-4da1-ba99-c46daddf4fa3"
               apiUrl="https://dashboard.argide.ai"
             >
               <div className="flex flex-col min-h-screen">
